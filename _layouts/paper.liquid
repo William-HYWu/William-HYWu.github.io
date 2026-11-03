@@ -11,7 +11,7 @@
     <p class="paper-authors">
       {% for author in entry.author_array %}{% unless forloop.first %}, {% endunless %}{% if author.first == 'Haoyang' and author.last == 'Wu' %}<strong>{{ author.first }} {{ author.last }}</strong>{% else %}{{ author.first }} {{ author.last }}{% endif %}{% endfor %}
     </p>
-    <p class="paper-venue">{{ entry.journal | default: entry.booktitle }} · {{ entry.year }}</p>
+    <p class="paper-venue">{{ entry.journal | default: entry.booktitle }} · {{ entry.year }}{% if entry.status %} · {{ entry.status }}{% endif %}</p>
     <div class="paper-links">
       {% if entry.pdf %}<a href="{{ entry.pdf }}">Paper</a>{% endif %}
       {% if entry.arxiv %}<a href="https://arxiv.org/abs/{{ entry.arxiv }}">arXiv</a>{% endif %}
