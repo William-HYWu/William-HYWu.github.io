@@ -3,7 +3,8 @@
 <article class="cv-entry">
   <h3><a href="{{ entry.website | default: entry.pdf }}">{{ entry.title }}</a></h3>
   {% assign core_contributor_count = entry.core_contributors | default: 0 | plus: 0 %}
-  <p class="cv-detail">{% for author in entry.author_array %}{% unless forloop.first %}, {% endunless %}{% if author.first == 'Haoyang' and author.last == 'Wu' %}<strong>{{ author.first }} {{ author.last }}</strong>{% else %}{{ author.first }} {{ author.last }}{% endif %}{% if core_contributor_count > 0 and forloop.index <= core_contributor_count %}<sup>*</sup>{% endif %}{% endfor %}{% if core_contributor_count > 0 %}<br><sup>*</sup> Core contributors.{% endif %}</p>
+  {% assign contribution_note = entry.contribution_note | default: 'Core contributors.' %}
+  <p class="cv-detail">{% for author in entry.author_array %}{% unless forloop.first %}, {% endunless %}{% if author.first == 'Haoyang' and author.last == 'Wu' %}<strong>{{ author.first }} {{ author.last }}</strong>{% else %}{{ author.first }} {{ author.last }}{% endif %}{% if core_contributor_count > 0 and forloop.index <= core_contributor_count %}<sup>*</sup>{% endif %}{% endfor %}{% if core_contributor_count > 0 %}<br><sup>*</sup> {{ contribution_note }}{% endif %}</p>
   <p>{{ entry.journal | default: entry.booktitle }} · {{ entry.year }}{% if entry.status %} · {{ entry.status }}{% endif %}</p>
   <div class="paper-links">
     {% if entry.pdf %}<a href="{{ entry.pdf }}">Paper</a>{% endif %}
