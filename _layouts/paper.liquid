@@ -2,7 +2,7 @@
 ---
 <article class="paper" id="{{ entry.key }}">
   {% if entry.preview %}
-    <a class="paper-image{% if entry.preview_fit %} paper-image-{{ entry.preview_fit }}{% endif %}" href="{{ entry.website | default: entry.pdf }}" aria-label="View {{ entry.title | escape }}">
+    <a class="paper-image" href="{{ entry.website | default: entry.pdf }}" aria-label="View {{ entry.title | escape }}">
       <img src="{{ entry.preview | prepend: '/assets/img/publication_preview/' | relative_url }}" alt="Overview of {{ entry.title | escape }}" width="420" height="280" loading="lazy">
     </a>
   {% endif %}
